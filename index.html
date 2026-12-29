@@ -68,6 +68,7 @@
 </head>
 <body class="font-sans text-slate-700 bg-slate-50">
 
+    <!-- 頁首 (Header)：放置星典科技品牌 Logo -->
     <header class="bg-white border-b border-slate-200 relative z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-32 flex items-center justify-between md:justify-start">
             <a href="#home" onclick="scrollToSection(event, 'home')" class="flex items-center gap-5 hover:opacity-80 transition" title="回到首頁">
@@ -83,6 +84,7 @@
         </div>
     </header>
 
+    <!-- 導覽列 (Navbar)：放置代理品牌 Logo 與主選單 -->
     <nav class="sticky top-0 w-full bg-brand-dark/95 backdrop-blur-md shadow-lg z-40 text-white transition-all duration-300" id="navbar">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16 md:h-20">
@@ -101,6 +103,7 @@
                     </div>
                 </div>
 
+                <!-- 桌面版選單 -->
                 <div class="hidden md:flex space-x-8 text-sm font-medium tracking-wide items-center">
                     <a href="#home" onclick="scrollToSection(event, 'home')" class="hover:text-brand-accent transition">首頁</a>
                     <a href="#news" onclick="scrollToSection(event, 'news')" class="hover:text-brand-accent transition">最新動態</a>
@@ -110,12 +113,14 @@
                     <a href="#contact" onclick="scrollToSection(event, 'contact')" class="px-4 py-2 bg-brand-blue hover:bg-blue-600 rounded transition shadow-lg shadow-blue-900/50">聯絡我們</a>
                 </div>
 
+                <!-- 手機版漢堡選單按鈕 -->
                 <div class="md:hidden">
                     <button id="mobile-menu-btn" class="text-white hover:text-brand-accent"><i class="fas fa-bars text-2xl"></i></button>
                 </div>
             </div>
         </div>
         
+        <!-- 手機版展開選單 -->
         <div id="mobile-menu" class="hidden md:hidden bg-brand-dark border-t border-slate-700 absolute w-full shadow-xl">
             <div class="px-4 pt-2 pb-6 space-y-2">
                 <a href="#home" onclick="scrollToSection(event, 'home')" class="block px-3 py-3 hover:bg-slate-800 rounded border-b border-slate-800">首頁</a>
@@ -128,16 +133,35 @@
         </div>
     </nav>
 
+    <!-- 主視覺區塊 (Hero Section) 與最新動態輪播 -->
     <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-brand-dark text-white py-20 md:py-24">
         <div class="absolute inset-0 bg-tech-pattern bg-cover bg-center opacity-40"></div>
         <div class="absolute inset-0 bg-gradient-to-b from-brand-dark/80 via-brand-dark/60 to-brand-dark"></div>
         
         <div class="relative z-10 max-w-7xl mx-auto px-4 text-center w-full mt-4 md:mt-10">
             
+            <!-- 最新動態輪播區塊 (Carousel) -->
             <div id="news" class="w-full max-w-5xl mx-auto mb-16 slide-up">
                 <div class="relative w-full rounded-2xl overflow-hidden shadow-[0_0_40px_rgba(0,170,255,0.15)] bg-white text-left group">
                     <div id="carousel-inner" class="flex transition-transform duration-500 ease-in-out h-full">
                         
+                        <!-- 輪播項目 1：邊射型雷射端面超低損傷離子束鍍膜 -->
+                        <div class="w-full flex-shrink-0 flex flex-col md:flex-row h-full">
+                            <!-- 使用白底與 object-contain，避免結構示意圖與底部數據框被裁切 -->
+                            <div class="md:w-1/2 h-56 md:h-80 relative bg-white flex items-center justify-center">
+                                <img src="邊發射激光器鍍膜.jpg" onerror="this.src='https://placehold.co/800x600/e2e8f0/1e293b?text=邊射型雷射端面離子束鍍膜'" alt="邊射型雷射端面超低損傷離子束鍍膜" class="w-full h-full object-contain p-3 md:p-4">
+                            </div>
+                            <div class="md:w-1/2 p-6 md:p-10 flex flex-col justify-center">
+                                <div class="inline-block px-3 py-1 bg-cyan-100 text-cyan-800 text-xs font-bold rounded-full mb-3 md:mb-4 w-max">光通信 / 雷射晶片</div>
+                                <h3 class="text-xl md:text-2xl font-bold text-brand-dark mb-3 md:mb-4">邊射型雷射端面超低損傷離子束鍍膜</h3>
+                                <p class="text-sm md:text-base text-slate-600 mb-5 md:mb-6 leading-relaxed">專為 InP、GaAs、GaN 等 III-V 族雷射晶片 HR/AR 端面鍍膜設計。採雙射頻離子源與 ≤180℃ 低溫沉積，均勻性 ≤±0.5%、表面粗糙度 ≤1nm、85℃ 水煮 7 天厚度變化 ≤2nm，並達 HR &gt; 99.99% (@1310nm) 的高可靠表現。</p>
+                                <a href="標準IBD Xputter宣傳頁.pdf" target="_blank" class="inline-flex items-center text-brand-blue font-bold hover:text-blue-800 transition text-sm md:text-base">
+                                    點擊查看說明檔 <i class="fas fa-arrow-right ml-2"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 輪播項目 2 -->
                         <div class="w-full flex-shrink-0 flex flex-col md:flex-row h-full">
                             <div class="md:w-1/2 h-56 md:h-80 relative bg-slate-100 flex items-center justify-center">
                                 <img src="opie-1550.jpg" onerror="this.src='https://placehold.co/800x600/e2e8f0/1e293b?text=開陽OPIE-1550'" alt="開陽 OPIE-1550" class="w-full h-full object-contain md:object-cover p-4 md:p-0 transform scale-90">
@@ -152,6 +176,7 @@
                             </div>
                         </div>
 
+                        <!-- 輪播項目 3 -->
                         <div class="w-full flex-shrink-0 flex flex-col md:flex-row h-full">
                             <div class="md:w-1/2 h-56 md:h-80 relative bg-slate-100 flex items-center justify-center">
                                 <img src="xputter.jpg" onerror="this.src='https://placehold.co/800x600/e2e8f0/1e293b?text=天璣XPUTTER'" alt="天璣 XPUTTER" class="w-full h-full object-contain md:object-cover p-4 md:p-0 transform scale-90">
@@ -166,6 +191,7 @@
                             </div>
                         </div>
 
+                        <!-- 輪播項目 4 -->
                         <div class="w-full flex-shrink-0 flex flex-col md:flex-row h-full">
                             <div class="md:w-1/2 h-56 md:h-80 relative bg-slate-100 flex items-center justify-center">
                                 <img src="riber.jpg" onerror="this.src='https://placehold.co/800x600/e2e8f0/1e293b?text=玉衡RIBER'" alt="技術突破" class="w-full h-full object-contain md:object-cover p-4 md:p-0 transform scale-90">
@@ -180,7 +206,7 @@
                             </div>
                         </div>
 
-                        <!-- 輪播項目 4 -->
+                        <!-- 輪播項目 5 -->
                         <div class="w-full flex-shrink-0 flex flex-col md:flex-row h-full">
                             <div class="md:w-1/2 h-56 md:h-80 relative bg-slate-100 flex items-center justify-center">
                                 <img src="IBD-RISE1500-RFC-L1100-E.jpg" onerror="this.src='https://placehold.co/800x600/e2e8f0/1e293b?text=技術突破'" alt="技術突破" class="w-full h-full object-contain p-4 transform scale-50">
@@ -195,7 +221,7 @@
                             </div>
                         </div>
 
-                        <!-- 輪播項目 5 -->
+                        <!-- 輪播項目 6 -->
                         <div class="w-full flex-shrink-0 flex flex-col md:flex-row h-full">
                             <div class="md:w-1/2 h-56 md:h-80 relative bg-slate-100 flex items-center justify-center">
                                 <img src="紫外IAD设备工艺数据.jpg" onerror="this.src='https://placehold.co/800x600/e2e8f0/1e293b?text=高階應用'" alt="高階應用" class="w-full h-full object-contain md:object-cover p-4 md:p-0">
@@ -212,6 +238,7 @@
 
                     </div>
 
+                    <!-- 輪播切換按鈕 -->
                     <button id="prev-slide" class="absolute left-2 md:left-4 top-1/2 transform -translate-y-1/2 w-8 h-8 md:w-10 md:h-10 bg-white/90 hover:bg-white text-brand-dark rounded-full shadow-lg flex items-center justify-center md:opacity-0 group-hover:opacity-100 transition z-10 border border-slate-100">
                         <i class="fas fa-chevron-left"></i>
                     </button>
@@ -219,12 +246,14 @@
                         <i class="fas fa-chevron-right"></i>
                     </button>
 
+                    <!-- 輪播指示圓點 -->
                     <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 z-10">
                         <button class="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-brand-blue transition-all duration-300 slide-dot w-5 md:w-6" data-index="0"></button>
                         <button class="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-slate-300 hover:bg-brand-blue/50 transition-all duration-300 slide-dot" data-index="1"></button>
                         <button class="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-slate-300 hover:bg-brand-blue/50 transition-all duration-300 slide-dot" data-index="2"></button>
                         <button class="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-slate-300 hover:bg-brand-blue/50 transition-all duration-300 slide-dot" data-index="3"></button>
                         <button class="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-slate-300 hover:bg-brand-blue/50 transition-all duration-300 slide-dot" data-index="4"></button>
+                        <button class="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-slate-300 hover:bg-brand-blue/50 transition-all duration-300 slide-dot" data-index="5"></button>
                     </div>
                 </div>
             </div>
@@ -247,6 +276,7 @@
         </div>
     </section>
 
+    <!-- 核心技術區塊 -->
     <section id="technology" class="py-20 bg-white border-b border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
@@ -264,7 +294,7 @@
                 <div class="p-8 bg-slate-50 rounded-2xl hover:bg-white hover:shadow-xl transition duration-300 border border-transparent hover:border-slate-100">
                     <i class="fas fa-microchip text-5xl text-brand-accent mb-6"></i>
                     <h3 class="text-xl font-bold mb-3">原子級加工精度</h3>
-                    <p class="text-sm text-slate-500">領先的離子束濺射 (Sputter) 與蝕刻 (Ion Beam Etching) 技術，支持超光滑（Ra<0.2nm）精準控制。</p>
+                    <p class="text-sm text-slate-500">領先的離子束濺射 (Sputter) 與蝕刻 (Ion Beam Etching) 技術，支持超光滑（Ra&lt;0.2nm）精準控制。</p>
                 </div>
                 <div class="p-8 bg-slate-50 rounded-2xl hover:bg-white hover:shadow-xl transition duration-300 border border-transparent hover:border-slate-100">
                     <i class="fas fa-brain text-5xl text-brand-blue mb-6"></i>
@@ -304,9 +334,11 @@
         </div>
     </section>
 
+    <!-- 產品與裝備區塊 -->
     <section id="products" class="py-24 bg-slate-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
+            <!-- 核心零組件：各式離子源 -->
             <div class="mb-20">
                 <div class="flex items-center mb-10">
                     <div class="w-1.5 h-8 bg-brand-accent mr-4"></div>
@@ -317,6 +349,7 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- 射頻離子源 -->
                     <a href="rf-source.pdf" target="_blank" class="block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition group relative border border-transparent hover:border-brand-blue/30 cursor-pointer">
                         <div class="absolute top-4 right-4 z-10 bg-red-600 text-white text-xs px-2 py-1 rounded shadow-md opacity-0 group-hover:opacity-100 transition">
                             <i class="fas fa-file-pdf mr-1"></i> 下載規格書
@@ -331,13 +364,14 @@
                             <h3 class="text-xl font-bold text-brand-dark mb-2 group-hover:text-brand-blue transition">射頻離子源 (RF Ion Source)</h3>
                             <p class="text-slate-500 text-sm mb-4 h-10 overflow-hidden">採用無燈絲設計，適用於長壽命、高潔淨度的離子束清洗 (Ion Beam Clean) 與製程環境。</p>
                             <div class="bg-slate-50 p-3 rounded-lg text-sm text-slate-600 space-y-2">
-                                <div class="flex justify-between"><span>連續工作時間</span> <span class="font-bold text-brand-blue">> 100小時</span></div>
-                                <div class="flex justify-between"><span>熱輻射</span> <span class="font-bold text-brand-blue">< 70℃</span></div>
+                                <div class="flex justify-between"><span>連續工作時間</span> <span class="font-bold text-brand-blue">&gt; 100小時</span></div>
+                                <div class="flex justify-between"><span>熱輻射</span> <span class="font-bold text-brand-blue">&lt; 70℃</span></div>
                                 <div class="flex justify-between"><span>污染情況</span> <span class="font-bold text-green-600">無污染</span></div>
                             </div>
                         </div>
                     </a>
 
+                    <!-- 霍爾離子源 -->
                     <a href="hall-source.pdf" target="_blank" class="block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition group relative border border-transparent hover:border-brand-blue/30 cursor-pointer">
                         <div class="absolute top-4 right-4 z-10 bg-red-600 text-white text-xs px-2 py-1 rounded shadow-md opacity-0 group-hover:opacity-100 transition">
                             <i class="fas fa-file-pdf mr-1"></i> 下載規格書
@@ -359,6 +393,7 @@
                         </div>
                     </a>
 
+                    <!-- 矩形離子源 -->
                     <a href="rectangular-source.pdf" target="_blank" class="block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition group relative border border-transparent hover:border-brand-blue/30 cursor-pointer">
                         <div class="absolute top-4 right-4 z-10 bg-red-600 text-white text-xs px-2 py-1 rounded shadow-md opacity-0 group-hover:opacity-100 transition">
                             <i class="fas fa-file-pdf mr-1"></i> 下載規格書
@@ -382,6 +417,7 @@
                 </div>
             </div>
 
+            <!-- 高階裝備：整機設備 -->
             <div>
                 <div class="flex items-center mb-10">
                     <div class="w-1.5 h-8 bg-brand-blue mr-4"></div>
@@ -392,6 +428,7 @@
                 </div>
 
                 <div class="space-y-12">
+                    <!-- 開陽 OPIE-1550 -->
                     <div class="bg-white rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-xl transition flex flex-col md:flex-row gap-8 items-center border border-transparent hover:border-brand-blue/20">
                         <div class="w-full md:w-1/2 h-72 rounded-xl overflow-hidden relative bg-white flex items-center justify-center">
                             <img src="opie-1550.jpg" 
@@ -417,6 +454,7 @@
                         </div>
                     </div>
 
+                    <!-- 天璣 XPUTTER -->
                     <div class="bg-white rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-xl transition flex flex-col md:flex-row-reverse gap-8 items-center border border-transparent hover:border-brand-blue/20">
                         <div class="w-full md:w-1/2 h-72 rounded-xl overflow-hidden relative bg-white flex items-center justify-center">
                             <img src="xputter.jpg" 
@@ -431,9 +469,9 @@
                                 追求極致的超低損耗與超高致密性的離子束濺射 (Sputter) 系統。適用於雷射陀螺、雷射晶片腔面等極端品質需求，是半導體、航太與高端光學的首選。
                             </p>
                             <ul class="grid grid-cols-2 gap-y-2 gap-x-4 text-sm text-slate-700 mb-6">
-                                <li class="flex items-center"><i class="fas fa-check-circle text-brand-blue mr-2"></i>膜厚均勻性 < ±0.5%</li>
-                                <li class="flex items-center"><i class="fas fa-check-circle text-brand-blue mr-2"></i>近零損耗 (Total Loss < 10ppm)</li>
-                                <li class="flex items-center"><i class="fas fa-check-circle text-brand-blue mr-2"></i>表面粗糙度 < 0.2nm</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-brand-blue mr-2"></i>膜厚均勻性 &lt; ±0.5%</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-brand-blue mr-2"></i>近零損耗 (Total Loss &lt; 10ppm)</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-brand-blue mr-2"></i>表面粗糙度 &lt; 0.2nm</li>
                                 <li class="flex items-center"><i class="fas fa-check-circle text-brand-blue mr-2"></i>支持ECR/RF多種離子源</li>
                             </ul>
                             <a href="xputter.pdf" target="_blank" class="inline-flex items-center px-6 py-2 border border-brand-dark text-brand-dark rounded hover:bg-brand-dark hover:text-white transition group">
@@ -442,6 +480,7 @@
                         </div>
                     </div>
 
+                    <!-- 玉衡 RIBER -->
                     <div class="bg-white rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-xl transition flex flex-col md:flex-row gap-8 items-center border border-transparent hover:border-brand-blue/20">
                         <div class="w-full md:w-1/2 h-72 rounded-xl overflow-hidden relative bg-white flex items-center justify-center">
                             <img src="riber.jpg" 
@@ -472,6 +511,7 @@
         </div>
     </section>
 
+    <!-- 產業解決方案區塊 -->
     <section id="solutions" class="py-20 bg-brand-dark text-white relative overflow-hidden">
         <div class="absolute top-0 right-0 w-1/2 h-full bg-brand-blue/10 skew-x-12 transform origin-top-right"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -504,6 +544,7 @@
         </div>
     </section>
 
+    <!-- 聯絡我們區塊 -->
     <section id="contact" class="py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="bg-slate-50 rounded-3xl shadow-xl overflow-hidden flex flex-col md:flex-row">
@@ -584,6 +625,7 @@
         </div>
     </section>
 
+    <!-- 頁尾 (Footer) -->
     <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
             <div class="mb-4 md:mb-0 text-center md:text-left">
@@ -599,6 +641,20 @@
             </div>
         </div>
     </footer>
+
+    <!-- 自訂提示視窗 (取代瀏覽器預設 alert，避免被預覽環境阻擋) -->
+    <div id="message-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm px-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-8 text-center border border-slate-100">
+            <div id="modal-icon-wrapper" class="w-16 h-16 mx-auto mb-5 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-3xl">
+                <i id="modal-icon" class="fas fa-check"></i>
+            </div>
+            <h3 id="modal-title" class="text-xl font-bold text-brand-dark mb-3">提示訊息</h3>
+            <p id="modal-message" class="text-slate-600 leading-relaxed mb-6"></p>
+            <button type="button" id="modal-close-btn" class="w-full py-3 bg-brand-blue hover:bg-blue-700 text-white font-bold rounded-lg transition shadow-md">
+                確定
+            </button>
+        </div>
+    </div>
 
     <script>
         const navbar = document.getElementById('navbar');
@@ -617,7 +673,49 @@
             menu.classList.toggle('hidden');
         });
 
-        // 處理表單提交
+        // 自訂提示視窗控制
+        const messageModal = document.getElementById('message-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalMessage = document.getElementById('modal-message');
+        const modalIconWrapper = document.getElementById('modal-icon-wrapper');
+        const modalIcon = document.getElementById('modal-icon');
+        const modalCloseBtn = document.getElementById('modal-close-btn');
+
+        /**
+         * 顯示自訂提示彈窗
+         * @param {string} title - 彈窗標題
+         * @param {string} message - 彈窗內容
+         * @param {boolean} isError - 是否為錯誤提示
+         */
+        function showMessageModal(title, message, isError = false) {
+            modalTitle.textContent = title;
+            modalMessage.textContent = message;
+
+            if (isError) {
+                modalIconWrapper.className = 'w-16 h-16 mx-auto mb-5 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-3xl';
+                modalIcon.className = 'fas fa-exclamation-triangle';
+            } else {
+                modalIconWrapper.className = 'w-16 h-16 mx-auto mb-5 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-3xl';
+                modalIcon.className = 'fas fa-check';
+            }
+
+            messageModal.classList.remove('hidden');
+            messageModal.classList.add('flex');
+        }
+
+        function closeMessageModal() {
+            messageModal.classList.add('hidden');
+            messageModal.classList.remove('flex');
+        }
+
+        modalCloseBtn.addEventListener('click', closeMessageModal);
+        messageModal.addEventListener('click', (e) => {
+            if (e.target === messageModal) {
+                closeMessageModal();
+            }
+        });
+
+        // 處理表單提交 (透過 FormSubmit 背景寄送)
         document.getElementById('contact-form').addEventListener('submit', function(e) {
             e.preventDefault(); 
             
@@ -633,14 +731,22 @@
                 method: "POST",
                 body: formData
             })
-            .then(response => response.json())
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP 狀態碼錯誤：${response.status}`);
+                }
+                return response.json();
+            })
             .then(data => {
-                alert('感謝您的諮詢，星典科技業務代表將盡快與您聯繫！');
+                if (data.success === "false" || data.success === false) {
+                    throw new Error(data.message || '表單服務回傳失敗');
+                }
+                showMessageModal('諮詢已送出', '感謝您的諮詢，星典科技業務代表將盡快與您聯繫！', false);
                 document.getElementById('contact-form').reset(); 
             })
             .catch(error => {
-                alert('發送失敗，請檢查網路連線或稍後再試。');
-                console.error('Error:', error);
+                showMessageModal('發送失敗', '發送失敗，請檢查網路連線或稍後再試。', true);
+                console.error('表單送出錯誤:', error);
             })
             .finally(() => {
                 submitBtn.disabled = false;
@@ -742,7 +848,6 @@
 
             // 初始化
             startAutoPlay();
-            // 初始化第一次圓點樣式
             updateCarousel();
         }
     </script>
