@@ -782,35 +782,22 @@
             const timeoutId = setTimeout(() => controller.abort(), 15000);
 
             try {
-                // 使用標準表單編碼 (application/x-www-form-urlencoded)，相容 formsubmit.io 後端、中文不亂碼且避免觸發 CORS 預檢請求
+                // 使用 no-cors + redirect: 'manual' 搭配標準表單編碼 (application/x-www-form-urlencoded)：
+                // formsubmit.io 回應未帶 Access-Control-Allow-Origin (CORS 標頭) 或會回傳 302 導向頁，
+                // 一般 fetch 會因瀏覽器擋下回應而拋出 Failed to fetch（即使後端已收到資料）。
+                // 改用 no-cors 可避免誤判失敗，且在真正斷線、DNS 異常或逾時時仍會進入 catch。
                 const response = await fetch(endpoint, {
                     method: "POST",
-                    headers: {
-                        "Accept": "application/json"
-                    },
+                    mode: "no-cors",
+                    redirect: "manual",
                     body: new URLSearchParams(formData),
                     signal: controller.signal
                 });
 
-                const contentType = response.headers.get('content-type') || '';
-
-                if (!response.ok) {
-                    let errorDetail = `HTTP 狀態碼錯誤：${response.status}`;
-                    if (contentType.includes('application/json')) {
-                        const errData = await response.json().catch(() => null);
-                        if (errData && (errData.message || errData.error)) {
-                            errorDetail = errData.message || errData.error;
-                        }
-                    }
-                    throw new Error(errorDetail);
-                }
-
-                // 若後端回傳 JSON 則檢查成功狀態；若回傳一般網頁 (200 HTML) 亦視為提交成功
-                if (contentType.includes('application/json')) {
-                    const data = await response.json();
-                    if (data.success === false || data.success === "false" || data.ok === false || Boolean(data.error)) {
-                        throw new Error(data.message || data.error || '表單服務回傳失敗');
-                    }
+                // no-cors 模式下回應為 opaque / opaqueredirect (status 為 0)，無法讀取內容與狀態碼；
+                // 只要請求未因網路異常或逾時中斷，即視為資料已送達 formsubmit.io 伺服器
+                if (response.type !== 'opaque' && response.type !== 'opaqueredirect' && !response.ok) {
+                    throw new Error(`HTTP 狀態碼錯誤：${response.status}`);
                 }
 
                 showMessageModal('諮詢已送出', '感謝您的諮詢，星典科技業務代表將盡快與您聯繫！', false);
