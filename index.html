@@ -625,6 +625,8 @@
                         </div>
                         <button type="submit" class="w-full py-3 bg-brand-blue text-white font-bold rounded-lg hover:bg-blue-700 transition shadow-lg">提交諮詢</button>
                     </form>
+                    <!-- 隱藏 iframe：以原生 HTML 表單方式提交至 formsubmit.io，避免 CORS 或 fetch 標頭/轉址限制，同時不跳離原頁面 -->
+                    <iframe name="formsubmit-hidden-iframe" id="formsubmit-hidden-iframe" class="hidden" title="表單送出接收框架"></iframe>
                 </div>
             </div>
         </div>
@@ -739,90 +741,99 @@
             );
         }
 
-        // 處理表單提交 (透過 formsubmit.io 背景 POST 送出，不需跳頁或開啟郵件軟體)
-        document.getElementById('contact-form').addEventListener('submit', async function(e) {
-            e.preventDefault();
+        // 處理表單提交：改用「原生 HTML 表單 + 隱藏 iframe」送出至 formsubmit.io
+        // 避免先前 fetch (no-cors + redirect: manual) 中斷轉址或觸發防垃圾信過濾
+        const contactForm = document.getElementById('contact-form');
+        const hiddenIframe = document.getElementById('formsubmit-hidden-iframe');
 
-            const form = this;
-            const endpoint = form.getAttribute('action');
-            const submitBtn = form.querySelector('button[type="submit"]');
+        if (contactForm && hiddenIframe) {
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
             const originalBtnText = submitBtn.innerText;
+            let isSubmitting = false;
+            let fallbackTimerId = null;
 
-            submitBtn.disabled = true;
-            submitBtn.innerText = '傳送中...';
+            // JS 啟用時將表單 target 指向隱藏 iframe；若未啟用 JS 則維持原本的跳頁送出行為
+            contactForm.setAttribute('target', hiddenIframe.getAttribute('name'));
 
-            const formData = new FormData(form);
-
-            // 預覽沙盒或本機 file:// 環境無法跨網域呼叫表單後端，改為模擬送出避免 Failed to fetch 錯誤
-            if (isRestrictedPreviewEnv()) {
-                setTimeout(() => {
-                    showMessageModal(
-                        '預覽模式提示',
-                        '感謝您的諮詢，星典科技業務代表將盡快與您聯繫！（註：目前為預覽/本機環境，未實際發出信件；部署至正式網址 https://i-startec.com/ 後即可正常送至 formsubmit.io。）',
-                        false
-                    );
-                    form.reset();
-                    submitBtn.disabled = false;
-                    submitBtn.innerText = originalBtnText;
-                }, 400);
-                return;
-            }
-
-            // formsubmit.io 蜜罐檢查：若隱藏欄位 _formsubmit_id 被填寫，視為機器人提交並靜默完成
-            if (formData.get('_formsubmit_id')) {
+            /**
+             * 結束送出狀態、顯示感謝彈窗並清空表單
+             */
+            function completeFormSubmission() {
+                if (!isSubmitting) return;
+                isSubmitting = false;
+                if (fallbackTimerId) {
+                    clearTimeout(fallbackTimerId);
+                    fallbackTimerId = null;
+                }
                 showMessageModal('諮詢已送出', '感謝您的諮詢，星典科技業務代表將盡快與您聯繫！', false);
-                form.reset();
+                contactForm.reset();
                 submitBtn.disabled = false;
                 submitBtn.innerText = originalBtnText;
-                return;
             }
 
-            // 設定 15 秒請求逾時保護，避免按鈕長期停留在「傳送中...」
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 15000);
+            // 隱藏 iframe 載入完成後結束提交狀態（isSubmitting 可防止頁面初始載入誤觸發）
+            hiddenIframe.addEventListener('load', () => {
+                completeFormSubmission();
+            });
 
-            try {
-                // 使用 no-cors + redirect: 'manual' 搭配標準表單編碼 (application/x-www-form-urlencoded)：
-                // formsubmit.io 回應未帶 Access-Control-Allow-Origin (CORS 標頭) 或會回傳 302 導向頁，
-                // 一般 fetch 會因瀏覽器擋下回應而拋出 Failed to fetch（即使後端已收到資料）。
-                // 改用 no-cors 可避免誤判失敗，且在真正斷線、DNS 異常或逾時時仍會進入 catch。
-                const response = await fetch(endpoint, {
-                    method: "POST",
-                    mode: "no-cors",
-                    redirect: "manual",
-                    body: new URLSearchParams(formData),
-                    signal: controller.signal
-                });
-
-                // no-cors 模式下回應為 opaque / opaqueredirect (status 為 0)，無法讀取內容與狀態碼；
-                // 只要請求未因網路異常或逾時中斷，即視為資料已送達 formsubmit.io 伺服器
-                if (response.type !== 'opaque' && response.type !== 'opaqueredirect' && !response.ok) {
-                    throw new Error(`HTTP 狀態碼錯誤：${response.status}`);
+            contactForm.addEventListener('submit', function(e) {
+                // 避免連點導致重複送出
+                if (isSubmitting) {
+                    e.preventDefault();
+                    return;
                 }
 
-                showMessageModal('諮詢已送出', '感謝您的諮詢，星典科技業務代表將盡快與您聯繫！', false);
-                form.reset();
-            } catch (error) {
-                console.error('表單送出錯誤:', error);
-                if (error.name === 'AbortError') {
-                    showMessageModal(
-                        '連線逾時',
-                        '伺服器回應逾時，請稍後再試，或直接致電 03-5710088／寄信至 d907520@gmail.com。',
-                        true
-                    );
-                } else {
+                // 預覽沙盒或本機 file:// 環境改為模擬送出，避免預覽視窗阻擋外部提交
+                if (isRestrictedPreviewEnv()) {
+                    e.preventDefault();
+                    submitBtn.disabled = true;
+                    submitBtn.innerText = '傳送中...';
+                    setTimeout(() => {
+                        showMessageModal(
+                            '預覽模式提示',
+                            '感謝您的諮詢，星典科技業務代表將盡快與您聯繫！（註：目前為預覽/本機環境，未實際發出信件；部署至正式網址 https://i-startec.com/ 後即可正常送至 formsubmit.io。）',
+                            false
+                        );
+                        contactForm.reset();
+                        submitBtn.disabled = false;
+                        submitBtn.innerText = originalBtnText;
+                    }, 400);
+                    return;
+                }
+
+                // formsubmit.io 蜜罐檢查：若隱藏欄位 _formsubmit_id 被填寫，視為機器人提交並靜默攔截
+                const honeyInput = contactForm.querySelector('input[name="_formsubmit_id"]');
+                if (honeyInput && honeyInput.value) {
+                    e.preventDefault();
+                    showMessageModal('諮詢已送出', '感謝您的諮詢，星典科技業務代表將盡快與您聯繫！', false);
+                    contactForm.reset();
+                    return;
+                }
+
+                // 若訪客處於離線狀態，直接顯示網路異常提示
+                if (!navigator.onLine) {
+                    e.preventDefault();
                     showMessageModal(
                         '發送失敗',
-                        '目前無法送出表單，請確認網路連線或稍後再試；亦可直接致電 03-5710088／寄信至 d907520@gmail.com。',
+                        '目前似乎沒有網路連線，請確認連線後再試；亦可直接致電 03-5710088／寄信至 d907520@gmail.com。',
                         true
                     );
+                    return;
                 }
-            } finally {
-                clearTimeout(timeoutId);
-                submitBtn.disabled = false;
-                submitBtn.innerText = originalBtnText;
-            }
-        });
+
+                // 保留瀏覽器原生表單 POST 行為送至隱藏 iframe（不呼叫 e.preventDefault()）
+                isSubmitting = true;
+
+                // 延後至下一個事件循環再停用按鈕，避免影響部分瀏覽器序列化表單資料
+                setTimeout(() => {
+                    submitBtn.disabled = true;
+                    submitBtn.innerText = '傳送中...';
+                }, 0);
+
+                // 備援計時器：若回應標頭 (如 X-Frame-Options/CSP) 阻擋 iframe 觸發 load，3 秒後仍完成提示流程
+                fallbackTimerId = setTimeout(completeFormSubmission, 3000);
+            });
+        }
         
         // 平滑滾動與手機選單關閉邏輯
         function scrollToSection(event, sectionId) {
